@@ -239,7 +239,7 @@ public class Phase12ThemesLiveEditE2ETests : PhaseTestBase
 		{
 			await NavigateToThemesTabAsync();
 			var countInThemesTab = await Fixture.Page!.Locator(
-				"xpath=//label[normalize-space()='Schriftart (optional)']"
+				"xpath=//label[normalize-space()='Schriftart']"
 			).CountAsync();
 			Assert.Equal(0, countInThemesTab);
 			Log(CurrentPhase, "✓ Schriftart-Auswahl nicht mehr im Themes-Tab", LogSymbol.Check);
@@ -248,7 +248,7 @@ public class Phase12ThemesLiveEditE2ETests : PhaseTestBase
 			await Fixture.Page.Locator(".accordion-button", new() { HasTextString = "Schriftart" }).ClickAsync();
 			await Task.Delay(300);
 			var countInSchriftTab = await Fixture.Page.Locator(
-				"xpath=//label[normalize-space()='Schriftart (optional)']"
+				"xpath=//label[normalize-space()='Schriftart']"
 			).CountAsync();
 			Assert.Equal(1, countInSchriftTab);
 			Log(CurrentPhase, "✓ Schriftart-Auswahl im Schrift-Tab vorhanden", LogSymbol.Check);

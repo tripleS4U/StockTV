@@ -551,8 +551,8 @@ neue Farbe zeigt (robust gegenüber eventuellen Karteileichen aus früheren Läu
 "Themes"-Tab.
 
 **Ablauf:**
-1. Auf dem "Themes"-Tab: Label "Schriftart (optional)" → 0 Treffer
-2. Auf dem "Schrift"-Tab: Label "Schriftart (optional)" → 1 Treffer
+1. Auf dem "Themes"-Tab: Label "Schriftart" → 0 Treffer
+2. Auf dem "Schrift"-Tab: Label "Schriftart" → 1 Treffer
 
 **Dauer:** ~2–3s
 

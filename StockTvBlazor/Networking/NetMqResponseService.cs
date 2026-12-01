@@ -334,9 +334,9 @@ public class NetMqResponseService : BackgroundService, IDisposable
 
 			case "GoToImage":
 			{
-				_logger.LogInformation("GoToImage requested");
-
-				if (!_marketingImageService.HasImage) { response.Append("NACK:no-image"); break; }
+				// Ohne Bild zeigt /marketing das StockTV-Logo - deshalb kein NACK mehr.
+				_logger.LogInformation("GoToImage requested (image present: {HasImage})",
+					_marketingImageService.HasImage);
 
 				_commands.Enqueue(() =>
 				{

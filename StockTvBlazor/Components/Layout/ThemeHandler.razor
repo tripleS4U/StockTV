@@ -11,7 +11,8 @@
         --fg-color-ziel-gesamt: @_settings.UI.Colors.ZielSummeGesamt;
         --fg-color-ziel-einzel: @_settings.UI.Colors.ZielSummeEinzel;
         --fg-color-ziel-spielername: @_settings.UI.Colors.ZielSpielername;
-        --font-family: @(!string.IsNullOrEmpty(_settings.UI.FontFamily) ? $"\"{_settings.UI.FontFamily}\"" : "inherit");
+        --font-family: @((MarkupString)StockTvBlazor.Services.FontService.CssFamily(_settings.UI.FontFamily));
+        --zeichen-faktor: @StockTvBlazor.Services.FontService.ZeichenFaktor(_settings.UI.FontFamily);
         --team-frame-width: @GetTeamFrameWidth();
     }
 </style>

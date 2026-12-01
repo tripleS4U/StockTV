@@ -16,7 +16,14 @@
 	object-fit: contain;
 }
 
-.marketing-empty {
-	color: var(--fg-color, #d3d3d3);
-	font-size: 4vw;
+/* Das Logo-PNG hat einen weissen, deckenden Hintergrund - die ganze Flaeche weiss, sonst stuende
+   ein weisser Kasten im (dunklen) Theme-Hintergrund. */
+.marketing-shell-logo {
+	background-color: #fff;
+}
+
+/* Logo nicht randlos: etwas Luft wirkt auf dem TV ruhiger. */
+.marketing-logo {
+	max-width: 90%;
+	max-height: 90%;
 }

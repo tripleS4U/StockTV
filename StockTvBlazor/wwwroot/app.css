@@ -1,5 +1,27 @@
+/* Mitgelieferte Schriften (wwwroot/fonts, SIL Open Font License, Lizenztexte daneben):
+   Browser auf Pi und Windows zeichnen damit gleich - die AutoFit-Groessen haengen an der
+   Zeichenbreite. Kein Internet noetig. Auswahl: Services/FontService. */
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/Inter.woff2") format("woff2");
+    font-weight: 100 900;
+    /* Inter laeuft rund 9 % breiter als Segoe UI, auf das die AutoFit-Faktoren abgestimmt
+       sind - so passen lange Namen mit derselben Reserve wie vorher. */
+    size-adjust: 92%;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "Roboto Condensed";
+    src: url("fonts/RobotoCondensed.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+}
+
 html, body {
-    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Inter", Roboto, Arial, sans-serif;
+    font-family: "Inter", sans-serif;
     overflow: hidden; /* Scrollbars ausblenden */
     height: 100%;
     margin: 0;
