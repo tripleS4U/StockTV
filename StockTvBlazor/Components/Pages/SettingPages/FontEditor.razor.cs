@@ -7,7 +7,6 @@ namespace StockTvBlazor.Components.Pages.SettingPages;
 public partial class FontEditor : IDisposable
 {
 	[Inject] private SettingsService SettingsService { get; set; } = default!;
-	[Inject] private FontService FontService { get; set; } = default!;
 
 	private bool _disposed;
 	private readonly HashSet<string> _openGroups = new();
@@ -50,7 +49,7 @@ public partial class FontEditor : IDisposable
 
 	private void OnFontFamilyChanged(ChangeEventArgs e)
 	{
-		SettingsService.CurrentSettings.UI.FontFamily = e.Value?.ToString() ?? "";
+		SettingsService.CurrentSettings.UI.FontFamily = FontService.Normalisieren(e.Value?.ToString());
 		SettingsService.NotifyFontFamilyChanged();
 	}
 }

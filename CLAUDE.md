@@ -199,7 +199,7 @@ Seite ihre Mannschaft dort, wo sie steht.
 - `SettingsService` — Einstellungen laden/speichern (via asynchronen `Channel`-Queue, nie direkt schreiben), Navigation. Läuft als `HostedService`.
 - `MatchService` — aktuelles Spiel, Eingabe-Verarbeitung
 - `ZielService` — Zielbewerb-Logik
-- `FontService` — Verwaltung von System-Schriftarten (geladen aus lokalen Fonts)
+- `FontService` — die mitgelieferten Schriften (siehe „Schriften“), kein Zugriff auf Systemschriften
 - `NetMqPublisherService` — PUB-Socket Port 4748, läuft als `HostedService`
 - `NetMqResponseService` — REP/REQ-Socket Port 4747, läuft als `HostedService`
 
@@ -343,8 +343,10 @@ Dateiname), `GoToImage` und `ClearImage` — in StockAppV2 heißen die Aufrufe
 Bytes als Bild aus. Ablage in `_config/marketing/` (übersteht einen Neustart), Anzeige über die
 Seite `/marketing`, ausgeliefert vom **Anzeige-Host** unter `/marketing/image` (nicht von der
 REST-Schnittstelle: der Kiosk-Browser kennt den API-Schlüssel nicht). Antworten: `ACK`,
-`NACK:no-image`, `NACK:empty-image`, `NACK:image-too-large`, `NACK:unsupported-format`,
-`NACK:invalid-payload`.
+`NACK:empty-image`, `NACK:image-too-large`, `NACK:unsupported-format`,
+`NACK:invalid-payload`. **Ohne hochgeladenes Bild** wechselt `GoToImage` bzw. `POST /api/v1/image/show`
+trotzdem (`ACK` bzw. 202 mit Status `Logo`), und `/marketing` zeigt das StockTV-Logo
+(`/images/StockTV_Logo.png`, deckend weiß ⇒ ganze Fläche weiß).
 
 **NetMQ-Topics für Raspberry-Pi-Verwaltung (4747, siehe `Services/NetworkConfigService.cs`/`Services/GameStateGuard.cs`):**
 Nur auf echten Raspberry Pis nutzbar (`PlatformInfoService.IsRaspberryPi`) und nur solange keine
@@ -396,6 +398,17 @@ siehe `Services/PlatformInfoService.cs`). `PUBLIC_HOST` Env-Variable überschrei
 - `ColorSettings` = aktives Theme + aktuelle Richtung
 
 ---
+
+## Schriften
+
+StockTV bringt seine Schriften selbst mit (`wwwroot/fonts`, SIL Open Font License, Lizenztexte `OFL-*.txt` daneben):
+**Inter** (Standard) und **Roboto Condensed** (schmal), je eine variable `woff2` (100–900, nur Latin inkl. Umlaute/€).
+Grund: gezeichnet wird im Browser – Systemschriften unterscheiden sich zwischen Pi, Windows und Docker, und die
+AutoFit-Größen hängen an der Zeichenbreite. `@font-face` steht in `app.css` (`font-display: block`, Inter mit
+`size-adjust: 92%`, damit sie so breit läuft wie das frühere Segoe UI), `App.razor` lädt Inter vorab.
+`FontService` liefert nur diese zwei: `Normalisieren` (unbekannte alte Werte wie „Segoe UI“ ⇒ `""` = Standard),
+`CssFamily` (`--font-family`) und `ZeichenFaktor` (`--zeichen-faktor` für `StockTV_AutoFit.css`: 150 bzw. 170 schmal).
+Keine Google-Fonts-Links o. Ä. – vor Ort gibt es kein Internet. Zeichen außerhalb Latin (z. B. ◆) kommen aus einer Systemschrift.
 
 ## Responsives Text-Sizing (CSS, kein JavaScript)
 

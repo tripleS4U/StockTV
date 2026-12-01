@@ -1,3 +1,4 @@
+@using StockTvBlazor.Services
 <div class="layout-editor">
     <div class="layout-editor-header">
         <button class="btn-cancel" @onclick="ResetAll">Alle Werte zurücksetzen</button>
@@ -8,20 +9,17 @@
         <div class="accordion-item">
             <h2 class="accordion-header">
                 <button class="accordion-button @(ShowGroup("schriftart") ? "" : "collapsed")" type="button" @onclick="ToggleSchriftartGroup">
-                    Schriftart (Experimentell)
+                    Schriftart
                 </button>
             </h2>
             @if (ShowGroup("schriftart"))
             {
                 <div class="accordion-body font-weight-section">
                     <div class="font-weight-field">
-                        <label>Schriftart (optional)</label>
-                        <select value="@SettingsService.CurrentSettings.UI.FontFamily" @onchange="OnFontFamilyChanged">
-                            <option value="">-- Standard --</option>
-                            @foreach (var font in FontService.GetAvailableFonts())
-                            {
-                                <option value="@font">@font</option>
-                            }
+                        <label>Schriftart</label>
+                        <select value="@FontService.Normalisieren(SettingsService.CurrentSettings.UI.FontFamily)" @onchange="OnFontFamilyChanged">
+                            <option value="">@FontService.Standard (Standard)</option>
+                            <option value="@FontService.Schmal">@FontService.Schmal (schmal, für lange Namen)</option>
                         </select>
                     </div>
                 </div>

@@ -60,22 +60,21 @@ public sealed class ImageController(
 		return Accepted(new ActionResponse("Ok", "Bild wurde angenommen.", null));
 	}
 
-	/// <summary>Zeigt das hinterlegte Bild auf der Anzeige - Gegenstueck zu <c>GoToImage</c>.</summary>
+	/// <summary>
+	/// Zeigt das hinterlegte Bild auf der Anzeige - Gegenstueck zu <c>GoToImage</c>. Ohne Bild
+	/// erscheint das StockTV-Logo.
+	/// </summary>
 	[HttpPost("show")]
 	[ProducesResponseType<ActionResponse>(StatusCodes.Status202Accepted)]
-	[ProducesResponseType<ActionResponse>(StatusCodes.Status409Conflict)]
 	public ActionResult<ActionResponse> Show()
 	{
-		if (!images.HasImage)
-		{
-			return Conflict(new ActionResponse("NoImage",
-				"Es ist kein Bild hinterlegt - erst hochladen (PUT /api/v1/image).", null));
-		}
-
-		logger.LogInformation("GoToImage ueber REST angefordert");
+		var hatBild = images.HasImage;
+		logger.LogInformation("GoToImage ueber REST angefordert (Bild hinterlegt: {HatBild})", hatBild);
 		commands.Enqueue(() => settingsService.RequestNavigation("/marketing"));
 
-		return Accepted(new ActionResponse("Ok", "Anzeige wechselt auf das Werbebild.", null));
+		return Accepted(hatBild
+			? new ActionResponse("Ok", "Anzeige wechselt auf das Werbebild.", null)
+			: new ActionResponse("Logo", "Kein Bild hinterlegt - die Anzeige zeigt das StockTV-Logo.", null));
 	}
 
 	/// <summary>
