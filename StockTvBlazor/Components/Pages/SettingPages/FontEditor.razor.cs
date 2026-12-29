@@ -42,6 +42,7 @@ public partial class FontEditor : IDisposable
 	private void ToggleTeamKopfGroup() => ToggleGroup("teamkopf");
 	private void ToggleScoreCellGroup() => ToggleGroup("scorecell");
 	private void ToggleZielGroup() => ToggleGroup("ziel");
+	private void ToggleZielKachelnGroup() => ToggleGroup("zielkacheln");
 
 	private void NotifyChanged() => SettingsService.NotifyCellFontWeightChanged();
 

@@ -170,4 +170,6 @@ public sealed class ZielKachelnViewModel : IPageViewModel
 	#endregion
 
 	public string GetTableLayoutCssVariables() => _settingsService.CurrentSettings.UI.TableLayout.ToCssVariables();
+
+	public string GetCellFontWeightCssVariables() => _settingsService.CurrentSettings.UI.CellFontWeight.ToCssVariables();
 }

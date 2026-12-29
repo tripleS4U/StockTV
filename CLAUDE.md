@@ -130,6 +130,9 @@ Pro Disziplin werden `MaxKehrenProSpiel` Versuche eingegeben. Ungültige Werte w
 - `/ziel-kacheln` (`ZielKacheln`, `ZielKachelnViewModel`): vier Kacheln (Maß Mitte, Stockschießen, Maß hinten, Kombinieren) mit Summe
   und Punkten je Versuch, laufender Teil hervorgehoben; Aufgabe des nächsten Versuchs aus `Models/ZielAufgaben` (gleiche Tabelle wie
   `ZielRegeln.Aufgabe` in StockSuite; 6 Versuche je Teil = Classic, 4 = Compact). Eingabe wie `/ziel` über `ZielService`.
+  Raster und Schriftstärken kommen wie bei den anderen Seiten aus den Einstellungen: `TableLayoutSettings.Kachel*` (`--layout-zk-*`,
+  Gruppen „Ziel-Kacheln — …“ unter Tabellenstruktur) und `CellFontWeightSettings.Kachel*` (`--fontweight-zk-*`, Gruppe „Ziel-Kacheln“
+  unter Schrift); Vorgaben = die früher festen CSS-Werte. `ZielKachelnLayoutTests` prüft, dass jede Variable gesendet und gelesen wird.
 - **Wertungsuhr** (`Services/ZielUhrService`): kommt **nur von der Zentrale** (`PUT /api/v1/ziel/uhr`: Phase 0 keine / 1 Einspielen /
   2 Durchgang, Dauer, Restzeit, angehalten, Folge). Das Gerät zählt mit `TimeProvider.GetTimestamp` (monoton) weiter – die Tageszeit des
   Pi spielt keine Rolle. Ohne neue Meldung länger als 90 s verschwindet die Uhr (StockSuite wiederholt alle 30 s): ohne Verbindung keine
