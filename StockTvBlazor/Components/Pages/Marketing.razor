@@ -5,13 +5,14 @@
 
 @* Vollbild-Werbebild, von der zentralen Verwaltung ueber NetMQ gesetzt (SetImage/GoToImage).
    Reine Anzeige - hier wird nichts bedient. *@
-<div class="marketing-shell">
+<div class="marketing-shell @(HasImage ? "" : "marketing-shell-logo")">
 	@if (HasImage)
 	{
 		<img class="marketing-image" src="@ImageUrl" alt="Werbung" />
 	}
 	else
 	{
-		<div class="marketing-empty">Kein Bild hinterlegt</div>
+		@* Ohne hochgeladenes Bild zeigt die Anzeige das StockTV-Logo statt eines leeren Bildschirms. *@
+		<img class="marketing-image marketing-logo" src="/images/StockTV_Logo.png" alt="StockTV" />
 	}
 </div>

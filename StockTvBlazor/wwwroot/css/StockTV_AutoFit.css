@@ -13,11 +13,12 @@
      Mindestgröße in px (früher data-autofit-min).
 
    Faktoren: 84  ~ Kanten-Deckel inkl. line-height-Metrik (Ober-/Unterlänge)
-             150 ~ 100 / mittlere Zeichenbreite (~0,66 em), konservativ
+             150 ~ 100 / mittlere Zeichenbreite (~0,66 em), konservativ;
+             je Schrift als --zeichen-faktor (ThemeHandler, FontService.ZeichenFaktor)
    ============================================================ */
 
 .autofit {
-    font-size: max(var(--min, 8px), min(84cqh, calc(150cqw / var(--len, 1))));
+    font-size: max(var(--min, 8px), min(84cqh, calc(var(--zeichen-faktor, 150) * 1cqw / var(--len, 1))));
     white-space: pre;
     line-height: 1;
 }
@@ -25,7 +26,7 @@
 /* Vertikaler Text (writing-mode vertical-*): Länge läuft entlang der Höhe,
    Glyphen-Dicke entlang der Breite -> cqh/cqw vertauscht. */
 .autofit.vertical {
-    font-size: max(var(--min, 8px), min(84cqw, calc(150cqh / var(--len, 1))));
+    font-size: max(var(--min, 8px), min(84cqw, calc(var(--zeichen-faktor, 150) * 1cqh / var(--len, 1))));
 }
 
 /* Punktestände (Ziffern, "-", "/", Leerzeichen). Breite bleibt beim
@@ -34,7 +35,7 @@
    grosszuegigerer Faktor lief bei kurzen Zahlen wie "9" ueber, da dort
    praktisch nur noch der Hoehen-Deckel zaehlt). */
 .autofit.numeric {
-    font-size: max(var(--min, 8px), min(84cqh, calc(150cqw / var(--len, 1))));
+    font-size: max(var(--min, 8px), min(84cqh, calc(var(--zeichen-faktor, 150) * 1cqw / var(--len, 1))));
 }
 
 /* Statt geschaetzter Faktoren (84/150 etc.) werden hier echte, vom Browser

@@ -50,6 +50,9 @@ public partial class TableLayoutEditor : IDisposable
 	private void ToggleZielBlockGroup() => ToggleGroup("zielblock");
 	private void ToggleZielRowTopGroup() => ToggleGroup("zielrowtop");
 	private void ToggleZielRowMidGroup() => ToggleGroup("zielrowmid");
+	private void ToggleKachelMainGroup() => ToggleGroup("zkmain");
+	private void ToggleKachelGroup() => ToggleGroup("zkkachel");
+	private void ToggleKachelSpaltenGroup() => ToggleGroup("zkspalten");
 
 	private void NotifyChanged() => SettingsService.NotifyTableLayoutChanged();
 

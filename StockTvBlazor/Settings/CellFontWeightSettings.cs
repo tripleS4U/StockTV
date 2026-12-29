@@ -52,6 +52,16 @@ public class CellFontWeightSettings
 	// .ziel-summe — Ziel/Ziel2 (vormals Teil von .ziel-cell)
 	public double ZielSummeWeight { get; set; } = 500;
 
+	// Ziel-Kacheln (/ziel-kacheln): Vorgaben = bisher fest im CSS
+	public double KachelSpielernameWeight { get; set; } = 600;   // .zk-name
+	public double KachelUhrWeight { get; set; } = 700;           // .zk-uhr-zeit
+	public double KachelTeilWeight { get; set; } = 400;          // .zk-kachel-name
+	public double KachelSummeWeight { get; set; } = 700;         // .zk-kachel-summe
+	public double KachelAufgabeWeight { get; set; } = 600;       // .zk-aufgabe-text
+	public double KachelLetzterWertWeight { get; set; } = 700;   // .zk-letzter
+	public double KachelEingabeWeight { get; set; } = 700;       // .zk-eingabe
+	public double KachelGesamtWeight { get; set; } = 700;        // .zk-gesamt
+
 	/// <summary>
 	/// Rendert alle Werte als CSS-Custom-Properties (";"-getrennt), zum Einhängen in ein
 	/// style-Attribut. Wird von BaseViewModel und ZielViewModel gemeinsam genutzt, da
@@ -68,6 +78,9 @@ public class CellFontWeightSettings
 			   $"--fontweight-ziel-spielername:{W(ZielSpielernameWeight)};" +
 			   $"--fontweight-ziel-versuche:{W(ZielVersucheWeight)};--fontweight-ziel-gesamt:{W(ZielGesamtWeight)};" +
 			   $"--fontweight-ziel-letzter-wert:{W(ZielLetzterWertWeight)};--fontweight-ziel-eingabe:{W(ZielEingabeWeight)};" +
-			   $"--fontweight-ziel-gesamtpunkte:{W(ZielGesamtpunkteWeight)};--fontweight-ziel-summe:{W(ZielSummeWeight)};";
+			   $"--fontweight-ziel-gesamtpunkte:{W(ZielGesamtpunkteWeight)};--fontweight-ziel-summe:{W(ZielSummeWeight)};" +
+			   $"--fontweight-zk-name:{W(KachelSpielernameWeight)};--fontweight-zk-uhr:{W(KachelUhrWeight)};" +
+			   $"--fontweight-zk-teil:{W(KachelTeilWeight)};--fontweight-zk-summe:{W(KachelSummeWeight)};--fontweight-zk-aufgabe:{W(KachelAufgabeWeight)};" +
+			   $"--fontweight-zk-letzter:{W(KachelLetzterWertWeight)};--fontweight-zk-eingabe:{W(KachelEingabeWeight)};--fontweight-zk-gesamt:{W(KachelGesamtWeight)};";
 	}
 }

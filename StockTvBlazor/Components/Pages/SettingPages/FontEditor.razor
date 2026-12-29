@@ -1,3 +1,4 @@
+@using StockTvBlazor.Services
 <div class="layout-editor">
     <div class="layout-editor-header">
         <button class="btn-cancel" @onclick="ResetAll">Alle Werte zurücksetzen</button>
@@ -8,20 +9,17 @@
         <div class="accordion-item">
             <h2 class="accordion-header">
                 <button class="accordion-button @(ShowGroup("schriftart") ? "" : "collapsed")" type="button" @onclick="ToggleSchriftartGroup">
-                    Schriftart (Experimentell)
+                    Schriftart
                 </button>
             </h2>
             @if (ShowGroup("schriftart"))
             {
                 <div class="accordion-body font-weight-section">
                     <div class="font-weight-field">
-                        <label>Schriftart (optional)</label>
-                        <select value="@SettingsService.CurrentSettings.UI.FontFamily" @onchange="OnFontFamilyChanged">
-                            <option value="">-- Standard --</option>
-                            @foreach (var font in FontService.GetAvailableFonts())
-                            {
-                                <option value="@font">@font</option>
-                            }
+                        <label>Schriftart</label>
+                        <select value="@FontService.Normalisieren(SettingsService.CurrentSettings.UI.FontFamily)" @onchange="OnFontFamilyChanged">
+                            <option value="">@FontService.Standard (Standard)</option>
+                            <option value="@FontService.Schmal">@FontService.Schmal (schmal, für lange Namen)</option>
                         </select>
                     </div>
                 </div>
@@ -77,6 +75,27 @@
                     <FontWeightField Label="Ziel-Eingabe" DefaultValue="500" @bind-Value="Weights.ZielEingabeWeight" @bind-Value:after="NotifyChanged" />
                     <FontWeightField Label="Gesamtpunkte" DefaultValue="500" @bind-Value="Weights.ZielGesamtpunkteWeight" @bind-Value:after="NotifyChanged" />
                     <FontWeightField Label="Summe" DefaultValue="500" @bind-Value="Weights.ZielSummeWeight" @bind-Value:after="NotifyChanged" />
+                </div>
+            }
+        </div>
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(ShowGroup("zielkacheln") ? "" : "collapsed")" type="button" @onclick="ToggleZielKachelnGroup">
+                    Ziel-Kacheln
+                </button>
+            </h2>
+            @if (ShowGroup("zielkacheln"))
+            {
+                <div class="accordion-body font-weight-section">
+                    <FontWeightField Label="Spielername" DefaultValue="600" @bind-Value="Weights.KachelSpielernameWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Wertungsuhr" DefaultValue="700" @bind-Value="Weights.KachelUhrWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Teil-Name" DefaultValue="400" @bind-Value="Weights.KachelTeilWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Teil-Summe" DefaultValue="700" @bind-Value="Weights.KachelSummeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Aufgabe" DefaultValue="600" @bind-Value="Weights.KachelAufgabeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Letzter Wert" DefaultValue="700" @bind-Value="Weights.KachelLetzterWertWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Eingabe" DefaultValue="700" @bind-Value="Weights.KachelEingabeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Gesamt" DefaultValue="700" @bind-Value="Weights.KachelGesamtWeight" @bind-Value:after="NotifyChanged" />
                 </div>
             }
         </div>

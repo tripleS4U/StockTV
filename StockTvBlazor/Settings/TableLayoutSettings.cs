@@ -48,6 +48,29 @@ public class TableLayoutSettings
 	public double ZielRowMidBWidth { get; set; } = 35;
 	public double ZielRowMidCWidth { get; set; } = 30;
 
+	// Zeilen (Height) — .zk-grid, Ziel-Kacheln (/ziel-kacheln)
+	public double KachelKopfHeight { get; set; } = 16;
+	public double KachelReiheHeight { get; set; } = 38;
+	public double KachelAufgabeHeight { get; set; } = 14;
+	public double KachelFussHeight { get; set; } = 32;
+
+	// Zeilen (Height) — .zk-kachel, Ziel-Kacheln
+	public double KachelNameHeight { get; set; } = 22;
+	public double KachelSummeHeight { get; set; } = 55;
+	public double KachelPunkteHeight { get; set; } = 23;
+
+	// Spalten (Width) — .zk-aufgabe, Ziel-Kacheln
+	public double KachelAufgabeTextWidth { get; set; } = 65;
+	public double KachelErlaubtWidth { get; set; } = 35;
+
+	// Spalten (Width) — .zk-fuss, Ziel-Kacheln
+	public double KachelLetzterWidth { get; set; } = 25;
+	public double KachelEingabeWidth { get; set; } = 25;
+	public double KachelGesamtWidth { get; set; } = 50;
+
+	// Breite (Width) — .zk-uhr in % der Bildschirmbreite, Ziel-Kacheln
+	public double KachelUhrWidth { get; set; } = 30;
+
 	/// <summary>
 	/// Rendert alle Werte als CSS-Custom-Properties (";"-getrennt), zum Einhängen in ein
 	/// style-Attribut. Wird von BaseViewModel und ZielViewModel gemeinsam genutzt, da
@@ -65,6 +88,11 @@ public class TableLayoutSettings
 			   $"--layout-ziel-name-row-height:{P(ZielNameRowHeight)};--layout-ziel-block-row-height:{P(ZielBlockRowHeight)};" +
 			   $"--layout-ziel-block-top-height:{P(ZielBlockTopHeight)};--layout-ziel-block-mid-height:{P(ZielBlockMidHeight)};--layout-ziel-block-bottom-height:{P(ZielBlockBottomHeight)};" +
 			   $"--layout-ziel-row-top-versuche-width:{P(ZielRowTopVersucheWidth)};--layout-ziel-row-top-gesamt-width:{P(ZielRowTopGesamtWidth)};" +
-			   $"--layout-ziel-row-mid-a-width:{P(ZielRowMidAWidth)};--layout-ziel-row-mid-b-width:{P(ZielRowMidBWidth)};--layout-ziel-row-mid-c-width:{P(ZielRowMidCWidth)};";
+			   $"--layout-ziel-row-mid-a-width:{P(ZielRowMidAWidth)};--layout-ziel-row-mid-b-width:{P(ZielRowMidBWidth)};--layout-ziel-row-mid-c-width:{P(ZielRowMidCWidth)};" +
+			   $"--layout-zk-kopf-height:{P(KachelKopfHeight)};--layout-zk-reihe-height:{P(KachelReiheHeight)};--layout-zk-aufgabe-height:{P(KachelAufgabeHeight)};--layout-zk-fuss-height:{P(KachelFussHeight)};" +
+			   $"--layout-zk-name-height:{P(KachelNameHeight)};--layout-zk-summe-height:{P(KachelSummeHeight)};--layout-zk-punkte-height:{P(KachelPunkteHeight)};" +
+			   $"--layout-zk-aufgabe-text-width:{P(KachelAufgabeTextWidth)};--layout-zk-erlaubt-width:{P(KachelErlaubtWidth)};" +
+			   $"--layout-zk-letzter-width:{P(KachelLetzterWidth)};--layout-zk-eingabe-width:{P(KachelEingabeWidth)};--layout-zk-gesamt-width:{P(KachelGesamtWidth)};" +
+			   $"--layout-zk-uhr-width:{KachelUhrWidth.ToString("0.####", ci)}vw;";
 	}
 }

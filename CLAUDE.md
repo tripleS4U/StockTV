@@ -122,6 +122,26 @@ StockTV/
 
 Pro Disziplin werden `MaxKehrenProSpiel` Versuche eingegeben. Ungültige Werte werden 1,5 Sekunden angezeigt.
 
+### Ziel-Ansicht und Wertungsuhr (nur REST)
+
+- `Game.ZielAnsicht` (`Klassisch` = 0, Vorgabe; `Kacheln` = 1) wählt die Seite der Modi Ziel/Ziel2 (`SettingsService.GetModusUrl(settings)`).
+  Die **klassische Seite `/ziel` bleibt** für die alte StockApp (NetMQ kennt die Einstellung nicht). Umgestellt wird nur über
+  `PUT /api/v1/ziel/ansicht` (`SettingsService.SetZielAnsicht`, navigiert im Ziel-Modus sofort).
+- `/ziel-kacheln` (`ZielKacheln`, `ZielKachelnViewModel`): vier Kacheln (Maß Mitte, Stockschießen, Maß hinten, Kombinieren) mit Summe
+  und Punkten je Versuch, laufender Teil hervorgehoben; Aufgabe des nächsten Versuchs aus `Models/ZielAufgaben` (gleiche Tabelle wie
+  `ZielRegeln.Aufgabe` in StockSuite; 6 Versuche je Teil = Classic, 4 = Compact). Eingabe wie `/ziel` über `ZielService`.
+  Raster und Schriftstärken kommen wie bei den anderen Seiten aus den Einstellungen: `TableLayoutSettings.Kachel*` (`--layout-zk-*`,
+  Gruppen „Ziel-Kacheln — …“ unter Tabellenstruktur) und `CellFontWeightSettings.Kachel*` (`--fontweight-zk-*`, Gruppe „Ziel-Kacheln“
+  unter Schrift); Vorgaben = die früher festen CSS-Werte. `ZielKachelnLayoutTests` prüft, dass jede Variable gesendet und gelesen wird.
+- **Wertungsuhr** (`Services/ZielUhrService`): kommt **nur von der Zentrale** (`PUT /api/v1/ziel/uhr`: Phase 0 keine / 1 Einspielen /
+  2 Durchgang, Dauer, Restzeit, angehalten, Folge). Das Gerät zählt mit `TimeProvider.GetTimestamp` (monoton) weiter – die Tageszeit des
+  Pi spielt keine Rolle. Ohne neue Meldung länger als 90 s verschwindet die Uhr (StockSuite wiederholt alle 30 s): ohne Verbindung keine
+  Uhr. Ältere Folgenummern werden ignoriert. Anzeige: gelb ab 2 min, blinkend ab 30 s, rot „Zeit abgelaufen“, grau angehalten.
+- **Versuche „nach Zeit“**: Wird ein Versuch eingetragen, während die Uhr auf 0:00 steht (`ZielUhrService.Anzeige().Abgelaufen`),
+  merkt `ZielBewerb` ihn als „nach Zeit“ (Position in der laufenden Runde, im Spielstand `ZielState.NachZeit`; Löschen, Zurücksetzen
+  und die zweite Ziel2-Runde räumen mit auf). `ZielDisziplinDto.NachZeit` meldet die Versuchsnummern je Teil; `/ziel-kacheln` zeigt
+  sie rot. Gewertet wird in der Zentrale (StockSuite: 0 Punkte mit Hinweis).
+
 ### Ziel2-Modus (Zwei-Runden-Variante von Ziel)
 Gleiche 4 Disziplinen wie im Ziel-Modus. Sobald alle `MaxVersucheGesamt` (= `MaxKehrenProSpiel * 4`)
 Versuche der ersten Runde abgeschlossen sind, setzt `ZielBewerb.AddVersuch()` die vier
@@ -143,6 +163,7 @@ identisch zu Ziel — überall dort, wo `Modus.Ziel` geprüft wird, wird `Modus.
 | `/turnier`  | Anzeige Turnier-Modus |
 | `/bestof`   | Anzeige BestOf-Modus |
 | `/ziel`     | Anzeige Ziel-Modus |
+| `/ziel-kacheln` | Ziel-Modus neu: vier Kacheln (Teile des Durchgangs), Aufgabe des nächsten Versuchs, Wertungsuhr – nur mit `Game.ZielAnsicht = Kacheln` (REST) |
 | `/input`    | Keypad-Seite (Tablet), zeigt aktiven Modus als iframe |
 | `/display2` | Zweite Anzeige (gegenüberliegende Bahnseite), zeigt aktiven Modus gespiegelt als iframe |
 | `/settings` | Einstellungsseite (nur über Geheimtaste erreichbar) |
@@ -181,7 +202,7 @@ Seite ihre Mannschaft dort, wo sie steht.
 - `SettingsService` — Einstellungen laden/speichern (via asynchronen `Channel`-Queue, nie direkt schreiben), Navigation. Läuft als `HostedService`.
 - `MatchService` — aktuelles Spiel, Eingabe-Verarbeitung
 - `ZielService` — Zielbewerb-Logik
-- `FontService` — Verwaltung von System-Schriftarten (geladen aus lokalen Fonts)
+- `FontService` — die mitgelieferten Schriften (siehe „Schriften“), kein Zugriff auf Systemschriften
 - `NetMqPublisherService` — PUB-Socket Port 4748, läuft als `HostedService`
 - `NetMqResponseService` — REP/REQ-Socket Port 4747, läuft als `HostedService`
 
@@ -258,6 +279,7 @@ Gerätedatei liegt (Target `CopyDevDeviceConfig` im csproj). Nicht im Publish en
 | `GET` / `PUT /api/v1/settings` | `GetSettings` / `SetSettings` |
 | `PUT /api/v1/match/teamnames` | `SetTeamNames` |
 | `PUT /api/v1/ziel/teilnehmer` | `SetTeilnehmer` |
+| `GET`/`PUT /api/v1/ziel/uhr` · `GET`/`PUT /api/v1/ziel/ansicht` | *(neu, nur REST — Wertungsuhr und Ziel-Ansicht)* |
 | `GET` / `PUT` / `DELETE /api/v1/image` · `POST /api/v1/image/show` | `SetImage` · `ClearImage` · `GoToImage` |
 | `GET`/`PUT /api/v1/system/hostname` · `/network` · `POST /system/reboot` | die Pi-Kommandos |
 | `GET /api/v1/config` · `POST /api/v1/config/api-key` | *(neu, kein NetMQ-Gegenstück)* |
@@ -324,8 +346,10 @@ Dateiname), `GoToImage` und `ClearImage` — in StockAppV2 heißen die Aufrufe
 Bytes als Bild aus. Ablage in `_config/marketing/` (übersteht einen Neustart), Anzeige über die
 Seite `/marketing`, ausgeliefert vom **Anzeige-Host** unter `/marketing/image` (nicht von der
 REST-Schnittstelle: der Kiosk-Browser kennt den API-Schlüssel nicht). Antworten: `ACK`,
-`NACK:no-image`, `NACK:empty-image`, `NACK:image-too-large`, `NACK:unsupported-format`,
-`NACK:invalid-payload`.
+`NACK:empty-image`, `NACK:image-too-large`, `NACK:unsupported-format`,
+`NACK:invalid-payload`. **Ohne hochgeladenes Bild** wechselt `GoToImage` bzw. `POST /api/v1/image/show`
+trotzdem (`ACK` bzw. 202 mit Status `Logo`), und `/marketing` zeigt das StockTV-Logo
+(`/images/StockTV_Logo.png`, deckend weiß ⇒ ganze Fläche weiß).
 
 **NetMQ-Topics für Raspberry-Pi-Verwaltung (4747, siehe `Services/NetworkConfigService.cs`/`Services/GameStateGuard.cs`):**
 Nur auf echten Raspberry Pis nutzbar (`PlatformInfoService.IsRaspberryPi`) und nur solange keine
@@ -377,6 +401,17 @@ siehe `Services/PlatformInfoService.cs`). `PUBLIC_HOST` Env-Variable überschrei
 - `ColorSettings` = aktives Theme + aktuelle Richtung
 
 ---
+
+## Schriften
+
+StockTV bringt seine Schriften selbst mit (`wwwroot/fonts`, SIL Open Font License, Lizenztexte `OFL-*.txt` daneben):
+**Inter** (Standard) und **Roboto Condensed** (schmal), je eine variable `woff2` (100–900, nur Latin inkl. Umlaute/€).
+Grund: gezeichnet wird im Browser – Systemschriften unterscheiden sich zwischen Pi, Windows und Docker, und die
+AutoFit-Größen hängen an der Zeichenbreite. `@font-face` steht in `app.css` (`font-display: block`, Inter mit
+`size-adjust: 92%`, damit sie so breit läuft wie das frühere Segoe UI), `App.razor` lädt Inter vorab.
+`FontService` liefert nur diese zwei: `Normalisieren` (unbekannte alte Werte wie „Segoe UI“ ⇒ `""` = Standard),
+`CssFamily` (`--font-family`) und `ZeichenFaktor` (`--zeichen-faktor` für `StockTV_AutoFit.css`: 150 bzw. 170 schmal).
+Keine Google-Fonts-Links o. Ä. – vor Ort gibt es kein Internet. Zeichen außerhalb Latin (z. B. ◆) kommen aus einer Systemschrift.
 
 ## Responsives Text-Sizing (CSS, kein JavaScript)
 
