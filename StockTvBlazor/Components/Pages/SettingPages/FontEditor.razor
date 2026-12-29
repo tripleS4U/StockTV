@@ -79,6 +79,27 @@
             }
         </div>
 
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(ShowGroup("zielkacheln") ? "" : "collapsed")" type="button" @onclick="ToggleZielKachelnGroup">
+                    Ziel-Kacheln
+                </button>
+            </h2>
+            @if (ShowGroup("zielkacheln"))
+            {
+                <div class="accordion-body font-weight-section">
+                    <FontWeightField Label="Spielername" DefaultValue="600" @bind-Value="Weights.KachelSpielernameWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Wertungsuhr" DefaultValue="700" @bind-Value="Weights.KachelUhrWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Teil-Name" DefaultValue="400" @bind-Value="Weights.KachelTeilWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Teil-Summe" DefaultValue="700" @bind-Value="Weights.KachelSummeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Aufgabe" DefaultValue="600" @bind-Value="Weights.KachelAufgabeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Letzter Wert" DefaultValue="700" @bind-Value="Weights.KachelLetzterWertWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Eingabe" DefaultValue="700" @bind-Value="Weights.KachelEingabeWeight" @bind-Value:after="NotifyChanged" />
+                    <FontWeightField Label="Gesamt" DefaultValue="700" @bind-Value="Weights.KachelGesamtWeight" @bind-Value:after="NotifyChanged" />
+                </div>
+            }
+        </div>
+
     </div>
 
     <div class="preview-section">

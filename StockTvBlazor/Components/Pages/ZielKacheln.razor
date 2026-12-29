@@ -4,7 +4,7 @@
 
 <PageTitle>Zielbewerb</PageTitle>
 
-<div class="zk-grid page-fullscreen" @onkeydown="HandleGlobalKeyDown" tabindex="0" style="outline:none; @ViewModel.GetTableLayoutCssVariables()" @ref="inputRef">
+<div class="zk-grid page-fullscreen" @onkeydown="HandleGlobalKeyDown" tabindex="0" style="outline:none; @ViewModel.GetTableLayoutCssVariables() @ViewModel.GetCellFontWeightCssVariables()" @ref="inputRef">
 
 	<div class="zk-kopf">
 		<div class="zk-name"><AutoFitText Text="@Kopf(ViewModel.HatSpielerName ? ViewModel.SpielerName : ViewModel.Runde)" Min="8" /></div>

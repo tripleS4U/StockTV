@@ -194,6 +194,78 @@
             }
         </div>
 
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(ShowGroup("zkmain") ? "" : "collapsed")" type="button" @onclick="ToggleKachelMainGroup">
+                    Ziel-Kacheln — Hauptraster
+                </button>
+            </h2>
+            @if (ShowGroup("zkmain"))
+            {
+                <div class="accordion-body layout-group">
+                    <div class="group-kind">@KindHint(isRow: true)</div>
+                    @if (SumInvalid(Layout.KachelKopfHeight, Layout.KachelReiheHeight, Layout.KachelAufgabeHeight, Layout.KachelFussHeight))
+                    {
+                        <div class="sum-warning">@SumWarning(Layout.KachelKopfHeight, Layout.KachelReiheHeight, Layout.KachelAufgabeHeight, Layout.KachelFussHeight)</div>
+                    }
+                    <LayoutField Label="Kopf (Name + Uhr)" DefaultValue="16" @bind-Value="Layout.KachelKopfHeight" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Kacheln" DefaultValue="38" @bind-Value="Layout.KachelReiheHeight" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Aufgabe" DefaultValue="14" @bind-Value="Layout.KachelAufgabeHeight" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Fuß (Letzter / Eingabe / Gesamt)" DefaultValue="32" @bind-Value="Layout.KachelFussHeight" @bind-Value:after="NotifyChanged" />
+                    <div class="group-kind">Breite der Wertungsuhr in % der Bildschirmbreite</div>
+                    <LayoutField Label="Uhr" DefaultValue="30" @bind-Value="Layout.KachelUhrWidth" @bind-Value:after="NotifyChanged" />
+                </div>
+            }
+        </div>
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(ShowGroup("zkkachel") ? "" : "collapsed")" type="button" @onclick="ToggleKachelGroup">
+                    Ziel-Kacheln — eine Kachel
+                </button>
+            </h2>
+            @if (ShowGroup("zkkachel"))
+            {
+                <div class="accordion-body layout-group">
+                    <div class="group-kind">@KindHint(isRow: true)</div>
+                    @if (SumInvalid(Layout.KachelNameHeight, Layout.KachelSummeHeight, Layout.KachelPunkteHeight))
+                    {
+                        <div class="sum-warning">@SumWarning(Layout.KachelNameHeight, Layout.KachelSummeHeight, Layout.KachelPunkteHeight)</div>
+                    }
+                    <LayoutField Label="Teil-Name" DefaultValue="22" @bind-Value="Layout.KachelNameHeight" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Summe" DefaultValue="55" @bind-Value="Layout.KachelSummeHeight" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Punkte" DefaultValue="23" @bind-Value="Layout.KachelPunkteHeight" @bind-Value:after="NotifyChanged" />
+                </div>
+            }
+        </div>
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(ShowGroup("zkspalten") ? "" : "collapsed")" type="button" @onclick="ToggleKachelSpaltenGroup">
+                    Ziel-Kacheln — Aufgabe und Fuß
+                </button>
+            </h2>
+            @if (ShowGroup("zkspalten"))
+            {
+                <div class="accordion-body layout-group">
+                    <div class="group-kind">@KindHint(isRow: false)</div>
+                    @if (SumInvalid(Layout.KachelAufgabeTextWidth, Layout.KachelErlaubtWidth))
+                    {
+                        <div class="sum-warning">@SumWarning(Layout.KachelAufgabeTextWidth, Layout.KachelErlaubtWidth)</div>
+                    }
+                    <LayoutField Label="Aufgabe" DefaultValue="65" @bind-Value="Layout.KachelAufgabeTextWidth" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Erlaubte Werte" DefaultValue="35" @bind-Value="Layout.KachelErlaubtWidth" @bind-Value:after="NotifyChanged" />
+                    @if (SumInvalid(Layout.KachelLetzterWidth, Layout.KachelEingabeWidth, Layout.KachelGesamtWidth))
+                    {
+                        <div class="sum-warning">@SumWarning(Layout.KachelLetzterWidth, Layout.KachelEingabeWidth, Layout.KachelGesamtWidth)</div>
+                    }
+                    <LayoutField Label="Letzter Wert" DefaultValue="25" @bind-Value="Layout.KachelLetzterWidth" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Eingabe" DefaultValue="25" @bind-Value="Layout.KachelEingabeWidth" @bind-Value:after="NotifyChanged" />
+                    <LayoutField Label="Gesamt" DefaultValue="50" @bind-Value="Layout.KachelGesamtWidth" @bind-Value:after="NotifyChanged" />
+                </div>
+            }
+        </div>
+
     </div>
 
     <div class="preview-section">
